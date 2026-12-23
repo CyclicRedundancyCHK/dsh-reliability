@@ -1,0 +1,27 @@
+diff --git a/apps/web/tests/server-restart.e2e.ts b/apps/web/tests/server-restart.e2e.ts
+--- a/apps/web/tests/server-restart.e2e.ts
++++ b/apps/web/tests/server-restart.e2e.ts
+@@ -257,16 +257,18 @@
+   })
+
+   const before = await hostRpc(await server.start(0))
+-  const { workspace } = await before<{ workspace: { id: string } }>('workspace/create', { request: { path: workspacePath } })
+-  const { sessionId } = await before<{ sessionId: string }>('session/create', { request: { workspaceId: workspace.id } })
++  const { workspace } = await before<{ workspace: { workspaceId: string; path: string } }>('workspace/create', { request: { path: workspacePath } })
++  expect(workspace.path).toBe(workspacePath)
++  expect(workspace.workspaceId).toBeTruthy()
++  const { sessionId } = await before<{ sessionId: string }>('session/create', { request: { workspaceId: workspace.workspaceId } })
+   const listed = async (rpc: HostRpc) => (await rpc<{
+-    items: { sessionId: string; blank: boolean; agentAvailable: boolean }[]
++    items: { sessionId: string; cwd?: string; blank: boolean; agentAvailable: boolean }[]
+   }>('session/list', { _request: {} })).items.find(item => item.sessionId === sessionId)
+-  expect(await listed(before)).toMatchObject({ blank: true, agentAvailable: true })
++  expect(await listed(before)).toMatchObject({ cwd: workspacePath, blank: true, agentAvailable: true })
+
+   // SIGTERM unloads the Web layer, including the list projection, before its live Session detaches;
+   // stopping right after creation also precedes the throttled checkpoint of the Session's setup events.
+   await server.stop()
+   const after = await hostRpc(await server.start(0))
+-  expect(await listed(after)).toMatchObject({ blank: true, agentAvailable: false })
++  expect(await listed(after)).toMatchObject({ cwd: workspacePath, blank: true, agentAvailable: false })
+ })
