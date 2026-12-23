@@ -1,0 +1,60 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: Web host (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.22.3
+          package-manager-cache: false
+      - run: npm test
+      - run: npm pack --ignore-scripts
+      - run: npm install --global --ignore-scripts --no-audit --no-fund pnpm@11.28.5
+      - run: npm install --prefix .runtime --ignore-scripts --no-save --no-audit --no-fund @deepseek-ai/dsh@0.3.0-rc.4
+      - run: node test/host.js .runtime/node_modules/@deepseek-ai/dsh/lib/bin.js dsh-title-checkpoint-0.1.0.tgz
+
+  handoff:
+    name: Offline provider matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: dsh-reliability
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: CyclicRedundancyCHK/deepseek-harness
+          ref: b5ad4d393d638dd8563e22f7e8a8fca0ce9dba2c
+          persist-credentials: false
+          path: dsh-source
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.22.3
+          package-manager-cache: false
+      - run: npm install --global --ignore-scripts --no-audit --no-fund pnpm@11.28.5
+      - run: git apply --check ../dsh-reliability/patches/web-restart-workspace.patch
+        working-directory: dsh-source
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+        working-directory: dsh-source
+      - run: node ../dsh-reliability/examples/run.mjs
+        working-directory: dsh-source
