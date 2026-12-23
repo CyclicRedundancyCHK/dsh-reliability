@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="620" viewBox="0 0 1080 620" role="img" aria-label="同回合工具接手实测事件顺序。真实 API，本地模拟额度错误。">
+<rect width="1080" height="620" rx="16" fill="#f6f9fc"/><path d="M0 4H1080" stroke="#12558d" stroke-width="8"/>
+<g font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#142638">
+<text x="45" y="51" font-size="18" fill="#155683" font-weight="bold">DeepSeek Harness   /   0.2.3-alpha.4 fork</text>
+<text x="1034" y="51" text-anchor="end" font-size="17" fill="#526579">实测事件回放 · 按顺序展示，非原速</text>
+<text x="43" y="107" font-size="36" font-weight="bold">同一回合，两个模型，工具 A 和 B 各执行一次</text>
+<text x="45" y="151" font-size="21" fill="#475d72">两家官方 API 实际请求共 4 次。额度错误由本地测试钩子模拟。</text>
+<rect x="40" y="178" width="1000" height="367" rx="13" fill="white" stroke="#d1dce7"/>
+<g font-size="17" fill="#4a6075"><text x="62" y="212">回合 / 步</text><text x="197" y="212">请求与路由</text><text x="574" y="212">本步结果</text><text x="1016" y="212" text-anchor="end">状态</text></g>
+<path d="M162 262V503" stroke="#93adbd" stroke-width="3"/>
+<path d="M54 232H138 M190 232H1026" stroke="#dfe7f0"/>
+<rect x="47" y="233" width="986" height="59" fill="#235c9a" opacity="0" rx="6"><animate attributeName="opacity" values="0.085;0;0;0;0;0.085" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8;1" dur="12.5s" repeatCount="indefinite"/></rect>
+<circle cx="162" cy="262" r="8" fill="#235c9a" stroke="white" stroke-width="3"/>
+<text x="76" y="268" font-family="Consolas,monospace" font-size="19">1 / 1</text>
+<text x="197" y="259" font-size="19" font-weight="bold" fill="#235c9a">OpenAI</text>
+<text x="197" y="282" font-family="Consolas,monospace" font-size="17" fill="#43546a">gpt-6.3-astra · medium</text>
+<text x="574" y="269" font-size="19">工具 A 返回一次性回执</text>
+<text x="1016" y="269" font-weight="bold" text-anchor="end" font-size="19" fill="#235c9a">200</text>
+<path d="M54 294H138 M190 294H1026" stroke="#dfe7f0"/>
+<rect x="47" y="295" width="986" height="59" fill="#9b500d" opacity="0" rx="6"><animate attributeName="opacity" values="0;0.085;0;0;0;0" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8;1" dur="12.5s" repeatCount="indefinite"/></rect>
+<circle cx="162" cy="324" r="8" fill="#9b500d" stroke="white" stroke-width="3"/>
+<text x="76" y="330" font-family="Consolas,monospace" font-size="19">1 / 2</text>
+<text x="197" y="321" font-size="19" font-weight="bold" fill="#9b500d">本地钩子</text>
+<text x="197" y="344" font-family="Consolas,monospace" font-size="17" fill="#43546a">insufficient_quota</text>
+<text x="574" y="331" font-size="19">发出请求前注入，尚无新输出</text>
+<text x="1016" y="331" font-weight="bold" text-anchor="end" font-size="19" fill="#9b500d">模拟 429</text>
+<path d="M54 356H138 M190 356H1026" stroke="#dfe7f0"/>
+<rect x="47" y="357" width="986" height="59" fill="#007b68" opacity="0" rx="6"><animate attributeName="opacity" values="0;0;0.085;0;0;0" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8;1" dur="12.5s" repeatCount="indefinite"/></rect>
+<circle cx="162" cy="386" r="8" fill="#007b68" stroke="white" stroke-width="3"/>
+<text x="76" y="392" font-family="Consolas,monospace" font-size="19">1 / 2</text>
+<text x="197" y="383" font-size="19" font-weight="bold" fill="#007b68">DeepSeek</text>
+<text x="197" y="406" font-family="Consolas,monospace" font-size="17" fill="#43546a">deepseek-flash · thinking high</text>
+<text x="574" y="393" font-size="19">只提供 B，使用 A 的回执调用 B</text>
+<text x="1016" y="393" font-weight="bold" text-anchor="end" font-size="19" fill="#007b68">200</text>
+<path d="M54 418H138 M190 418H1026" stroke="#dfe7f0"/>
+<rect x="47" y="419" width="986" height="59" fill="#007b68" opacity="0" rx="6"><animate attributeName="opacity" values="0;0;0;0.085;0;0" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8;1" dur="12.5s" repeatCount="indefinite"/></rect>
+<circle cx="162" cy="448" r="8" fill="#007b68" stroke="white" stroke-width="3"/>
+<text x="76" y="454" font-family="Consolas,monospace" font-size="19">1 / 3</text>
+<text x="197" y="445" font-size="19" font-weight="bold" fill="#007b68">DeepSeek</text>
+<text x="197" y="468" font-family="Consolas,monospace" font-size="17" fill="#43546a">deepseek-flash · thinking high</text>
+<text x="574" y="455" font-size="19">读到 B 的结果，给出最终回答</text>
+<text x="1016" y="455" font-weight="bold" text-anchor="end" font-size="19" fill="#007b68">200</text>
+<path d="M54 480H138 M190 480H1026" stroke="#dfe7f0"/>
+<rect x="47" y="481" width="986" height="59" fill="#235c9a" opacity="0" rx="6"><animate attributeName="opacity" values="0;0;0;0;0.085;0" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8;1" dur="12.5s" repeatCount="indefinite"/></rect>
+<circle cx="162" cy="510" r="8" fill="#235c9a" stroke="white" stroke-width="3"/>
+<text x="76" y="516" font-family="Consolas,monospace" font-size="19">2 / 1</text>
+<text x="197" y="507" font-size="19" font-weight="bold" fill="#235c9a">OpenAI</text>
+<text x="197" y="530" font-family="Consolas,monospace" font-size="17" fill="#43546a">gpt-6.3-astra · medium</text>
+<text x="574" y="517" font-size="19">重启后同一会话，主模型恢复</text>
+<text x="1016" y="517" font-weight="bold" text-anchor="end" font-size="19" fill="#235c9a">200</text>
+<text x="45" y="588" font-size="18" fill="#475d72">合成任务 · 接手时排除了 OpenAI 推理字段 · 原会话记录仅追加</text>
+<text x="1034" y="588" text-anchor="end" fill="#234961" font-size="17" font-family="Consolas,monospace">b5ad4d3</text></g></svg>
